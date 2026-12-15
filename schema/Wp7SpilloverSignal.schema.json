@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Pathogen": {
+      "enum": [
+        "H5N1",
+        "H1N1",
+        "SARS-CoV-2"
+      ],
+      "title": "Pathogen",
+      "type": "string"
+    }
+  },
+  "description": "[STABLE PARTNER CONTRACT] Minimal spillover signal delivered by WP6 to WP7.\n\nOne record per (lineage, geo_unit, week).  WP7 consumes these records as\nleading-indicator covariates in its epidemic forecasting models.\n\nWP7 integration note:\n- Join on (lineage_id, geo_unit_id, reference_week_start) to align with\n  case_counts and epidemic_forecasts.\n- ``spillover_score`` is a continuous risk indicator [0,1].  WP7 should NOT\n  threshold it to a binary before passing to a model, preserve the\n  continuous signal and let the forecast model learn the threshold.\n- ``irat_elements`` may be None for lineages not yet scored by the gLM.\n  WP7 must handle this gracefully (e.g. use spillover_score alone as proxy).\n- PANPOC-derived features will not be present until M36 at earliest;\n  do not block on their presence.\n- ERA5 temperature and humidity covariates are WP7's responsibility to\n  ingest independently from the ECMWF Climate Data Store (CDS) API.\n  WP6 does not deliver climate covariates in this schema.",
+  "properties": {
+    "lineage_id": {
+      "format": "uuid",
+      "title": "Lineage Id",
+      "type": "string"
+    },
+    "geo_unit_id": {
+      "format": "uuid",
+      "title": "Geo Unit Id",
+      "type": "string"
+    },
+    "pathogen": {
+      "$ref": "#/$defs/Pathogen"
+    },
+    "nuts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nuts Code"
+    },
+    "reference_week_start": {
+      "format": "date",
+      "title": "Reference Week Start",
+      "type": "string"
+    },
+    "spillover_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Spillover Score",
+      "type": "number"
+    },
+    "confidence_low": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence Low"
+    },
+    "confidence_high": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence High"
+    },
+    "receptor_binding_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Receptor Binding Score"
+    },
+    "irat_elements": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Irat Elements"
+    },
+    "sequence_count_this_week": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Sequence Count This Week",
+      "type": "integer"
+    },
+    "n_co_circulating_lineages": {
+      "default": 0,
+      "minimum": 0,
+      "title": "N Co Circulating Lineages",
+      "type": "integer"
+    },
+    "poultry_density_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poultry Density Index"
+    },
+    "trade_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trade Index"
+    },
+    "model_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "training_data_cutoff_date": {
+      "format": "date",
+      "title": "Training Data Cutoff Date",
+      "type": "string"
+    },
+    "computed_at": {
+      "format": "date-time",
+      "title": "Computed At",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "pb2_mammalian_markers_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pb2 Mammalian Markers Count"
+    },
+    "migratory_waterfowl_count_4w": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Migratory Waterfowl Count 4W"
+    },
+    "risk_species_detected": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Species Detected"
+    },
+    "wastewater_viral_load_gc_per_l": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wastewater Viral Load Gc Per L"
+    },
+    "dominant_features": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dominant Features"
+    },
+    "model_explanation_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Explanation Text"
+    },
+    "pipeline_run_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pipeline Run Id"
+    },
+    "feature_hash": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Feature Hash"
+    },
+    "estimated_serial_interval_days": {
+      "anyOf": [
+        {
+          "maximum": 30.0,
+          "minimum": 1.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Serial Interval Days"
+    },
+    "surveillance_intensity_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Surveillance Intensity Index"
+    }
+  },
+  "required": [
+    "lineage_id",
+    "geo_unit_id",
+    "pathogen",
+    "reference_week_start",
+    "spillover_score",
+    "model_version",
+    "training_data_cutoff_date",
+    "computed_at"
+  ],
+  "title": "Wp7SpilloverSignal",
+  "type": "object"
+}

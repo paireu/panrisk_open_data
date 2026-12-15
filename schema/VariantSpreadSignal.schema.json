@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Pathogen": {
+      "enum": [
+        "H5N1",
+        "H1N1",
+        "SARS-CoV-2"
+      ],
+      "title": "Pathogen",
+      "type": "string"
+    },
+    "VariantSpreadRow": {
+      "description": "One row of SSI's RiskOfSpread output: a country and a variant, and\nexactly one of introduction risk or relative growth.",
+      "properties": {
+        "country": {
+          "minLength": 1,
+          "title": "Country",
+          "type": "string"
+        },
+        "iso_a2": {
+          "anyOf": [
+            {
+              "maxLength": 2,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iso A2"
+        },
+        "variant": {
+          "minLength": 1,
+          "title": "Variant",
+          "type": "string"
+        },
+        "risk_of_spread": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Of Spread"
+        },
+        "relative_growth": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relative Growth"
+        },
+        "risk_ci_low_80": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Ci Low 80"
+        },
+        "risk_ci_high_80": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Ci High 80"
+        },
+        "growth_ci_low_80": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Growth Ci Low 80"
+        },
+        "growth_ci_high_80": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Growth Ci High 80"
+        }
+      },
+      "required": [
+        "country",
+        "variant"
+      ],
+      "title": "VariantSpreadRow",
+      "type": "object"
+    }
+  },
+  "description": "SSI's one-week-ahead spread and growth prediction, country level.",
+  "properties": {
+    "pathogen": {
+      "$ref": "#/$defs/Pathogen"
+    },
+    "last_date": {
+      "format": "date",
+      "title": "Last Date",
+      "type": "string"
+    },
+    "horizon_days": {
+      "default": 7,
+      "maximum": 28,
+      "minimum": 1,
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "pred_variant": {
+      "default": "all",
+      "title": "Pred Variant",
+      "type": "string"
+    },
+    "pred_country": {
+      "default": "all",
+      "title": "Pred Country",
+      "type": "string"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/VariantSpreadRow"
+      },
+      "title": "Rows",
+      "type": "array"
+    },
+    "model_name": {
+      "default": "RiskOfSpread",
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version"
+    },
+    "retrained": {
+      "default": false,
+      "title": "Retrained",
+      "type": "boolean"
+    },
+    "variant_exclude": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variant Exclude"
+    },
+    "input_files": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Files"
+    },
+    "computed_at": {
+      "format": "date-time",
+      "title": "Computed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pathogen",
+    "last_date"
+  ],
+  "title": "VariantSpreadSignal",
+  "type": "object"
+}

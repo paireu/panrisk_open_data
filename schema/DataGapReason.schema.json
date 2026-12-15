@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Why a feature value could not be computed.  Written to staging gap_flags.",
+  "enum": [
+    "no_sequences",
+    "no_case_data",
+    "no_climate_data",
+    "no_bird_data",
+    "no_trade_data",
+    "panpoc_absent",
+    "nuts2_unavailable",
+    "imputed"
+  ],
+  "title": "DataGapReason",
+  "type": "string"
+}

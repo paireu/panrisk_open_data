@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "geo_unit_id": {
+      "format": "uuid",
+      "title": "Geo Unit Id",
+      "type": "string"
+    },
+    "nuts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Nuts Code"
+    },
+    "lineage_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Lineage Id"
+    },
+    "lineage_display_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Lineage Display Name"
+    },
+    "reported_date": {
+      "format": "date",
+      "title": "Reported Date",
+      "type": "string"
+    },
+    "new_cases": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "New Cases"
+    },
+    "cumulative": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cumulative"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "ingested_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ingested At"
+    }
+  },
+  "required": [
+    "id",
+    "geo_unit_id",
+    "nuts_code",
+    "lineage_id",
+    "lineage_display_name",
+    "reported_date",
+    "new_cases",
+    "cumulative",
+    "source",
+    "ingested_at"
+  ],
+  "title": "CaseCountRecord",
+  "type": "object"
+}

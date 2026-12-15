@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "[STABLE-KEYS] Per-element IRAT scores produced by the gLM inference step.\n\n``score`` [0,1]: normalised element score.\n``confidence``: optional [0,1] confidence for this element's score.\n``evidence_text``: plain-language sentence for the WP8 XAI accordion.\n``mutations_detected``: list of amino-acid mutation strings that drove the\n    score (e.g. ['226L', '228S']).  Null if the gLM did not flag specific sites.",
+  "properties": {
+    "score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Score",
+      "type": "number"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "evidence_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Text"
+    },
+    "mutations_detected": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mutations Detected"
+    }
+  },
+  "required": [
+    "score"
+  ],
+  "title": "IratBreakdown",
+  "type": "object"
+}

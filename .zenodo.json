@@ -1,0 +1,14 @@
+{
+  "title": "PANRISK open data",
+  "upload_type": "dataset",
+  "description": "Public data package of the PANRISK platform (PAIR, Horizon Europe grant 101133191): the common data schema, the PANPOC data-entry field lists, an attributed extract of ECDC surveillance data in the common format, and synthetic example rows. Holds no PANPOC records, no personal data, no sequences and no GISAID-derived data.",
+  "creators": [
+    {"name": "NOVODAN ApS"},
+    {"name": "University of Copenhagen"}
+  ],
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "keywords": ["pandemic preparedness", "zoonotic influenza", "surveillance data", "data schema", "Horizon Europe"],
+  "grants": [{"id": "10.13039/501100000780::101133191"}],
+  "notes": "Content owned by the contributing partners is licensed CC BY 4.0. The ECDC extract (data/ecdc) is third-party content reused under ECDC's copyright policy with ECDC's credit line and a statement of changes; it is not relicensed here. See NOTICE.md and data/ecdc/PROVENANCE.md."
+}

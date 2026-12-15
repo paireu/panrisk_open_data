@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "[STABLE] Livestock trade proxy for the reference month (country-level only;\nNUTS-2 downscaling is not supported, flag nuts2_unavailable if required).",
+  "properties": {
+    "import_live_poultry_head": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Import Live Poultry Head"
+    },
+    "export_live_poultry_head": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Export Live Poultry Head"
+    },
+    "import_swine_head": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Import Swine Head"
+    },
+    "trade_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trade Index"
+    }
+  },
+  "title": "TradeFeatures",
+  "type": "object"
+}

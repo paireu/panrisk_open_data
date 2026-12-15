@@ -1,0 +1,8 @@
+package: panrisk_schema
+package_version: 0.1.0
+git_commit: 430b2850fa1711f18649d4554ba73edc65c0be13
+git_commit_date: 2026-12-15T23:34:20+01:00
+working_tree_modified: no
+pydantic_version: 2.14.4
+schema_files: 29
+generator: schema export script (not part of this release)

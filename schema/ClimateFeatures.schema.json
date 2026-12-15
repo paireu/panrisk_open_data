@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "[INTERNAL] ERA5 climate variables for the reference week (NUTS unit centroid).\n\nAll Kelvin values are pre-converted to Celsius in the staging step.\nNull means the ERA5 batch extraction did not cover this unit / week yet.\nDownstream: impute with 5-year climatological weekly mean for the cell.",
+  "properties": {
+    "t2m_mean_celsius": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T2M Mean Celsius"
+    },
+    "t2m_min_celsius": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T2M Min Celsius"
+    },
+    "t2m_max_celsius": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T2M Max Celsius"
+    },
+    "tp_total_mm": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tp Total Mm"
+    },
+    "rh_mean_pct": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rh Mean Pct"
+    },
+    "ws10_mean_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ws10 Mean Ms"
+    },
+    "ssrd_mean_jm2": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ssrd Mean Jm2"
+    },
+    "temp_anomaly_vs_5y_mean": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Temp Anomaly Vs 5Y Mean"
+    },
+    "precipitation_anomaly_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Precipitation Anomaly Pct"
+    }
+  },
+  "title": "ClimateFeatures",
+  "type": "object"
+}

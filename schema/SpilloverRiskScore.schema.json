@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ExplainabilitySnapshot": {
+      "description": "[STABLE-KEYS] Feature-importance snapshot embedded in risk_scores.explainability.\n\nStored as JSONB in PostgreSQL.  Top-level keys are frozen; inner structures\nmay be extended in future model versions.\n\n``shap_values``:  dict of feature_name → SHAP value (float).  The feature\n    names must correspond to the flat leaf fields of SpilloverFeatureVector\n    (e.g. ``'genomic.receptor_binding_score'``).\n``irat_breakdown``:  per-element scores (IratElement.value → IratBreakdown).\n``dominant_features``:  top-N feature names ranked by |SHAP| descending.\n``model_explanation_text``:  one-paragraph plain-language summary for regulators.",
+      "properties": {
+        "shap_values": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shap Values"
+        },
+        "irat_breakdown": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/IratBreakdown"
+              },
+              "propertyNames": {
+                "$ref": "#/$defs/IratElement"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Irat Breakdown"
+        },
+        "dominant_features": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dominant Features"
+        },
+        "model_explanation_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Explanation Text"
+        }
+      },
+      "title": "ExplainabilitySnapshot",
+      "type": "object"
+    },
+    "IratBreakdown": {
+      "description": "[STABLE-KEYS] Per-element IRAT scores produced by the gLM inference step.\n\n``score`` [0,1]: normalised element score.\n``confidence``: optional [0,1] confidence for this element's score.\n``evidence_text``: plain-language sentence for the WP8 XAI accordion.\n``mutations_detected``: list of amino-acid mutation strings that drove the\n    score (e.g. ['226L', '228S']).  Null if the gLM did not flag specific sites.",
+      "properties": {
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "evidence_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Text"
+        },
+        "mutations_detected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutations Detected"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "title": "IratBreakdown",
+      "type": "object"
+    },
+    "IratElement": {
+      "description": "The 10 WHO IRAT risk elements, scored individually by the gLM pipeline.",
+      "enum": [
+        "receptor_binding",
+        "replication_human_cells",
+        "pb2_mammalian_adaptation",
+        "transmissibility_animal_model",
+        "antiviral_resistance",
+        "existing_population_immunity",
+        "infection_severity",
+        "antigenic_distance_vaccines",
+        "global_spread_potential",
+        "human_exposure_frequency"
+      ],
+      "title": "IratElement",
+      "type": "string"
+    },
+    "ModelProvenance": {
+      "description": "[STABLE] Reproducibility fields, present on every model output record.\n\nThese four fields together uniquely identify the exact state of the model,\nthe input features, and the training data used to produce a score.\n\n``model_version``:            semantic version of the inference artefact,\n                              e.g. '1.2.0'.  Format: MAJOR.MINOR.PATCH.\n``pipeline_run_id``:          UUID of the Celery / Airflow task run.\n``feature_hash``:             SHA-256 hex of the serialised SpilloverFeatureVector\n                              (computed by SpilloverFeatureVector.compute_hash()).\n``training_data_cutoff_date``: last date of training data used to fit the\n                              model artefact.  Used to detect stale models.",
+      "properties": {
+        "model_version": {
+          "description": "Semantic version MAJOR.MINOR.PATCH",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "pipeline_run_id": {
+          "format": "uuid",
+          "title": "Pipeline Run Id",
+          "type": "string"
+        },
+        "feature_hash": {
+          "description": "SHA-256 hex of SpilloverFeatureVector.compute_hash()",
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Feature Hash",
+          "type": "string"
+        },
+        "training_data_cutoff_date": {
+          "format": "date",
+          "title": "Training Data Cutoff Date",
+          "type": "string"
+        },
+        "inference_duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inference Duration Ms"
+        }
+      },
+      "required": [
+        "model_version",
+        "pipeline_run_id",
+        "feature_hash",
+        "training_data_cutoff_date"
+      ],
+      "title": "ModelProvenance",
+      "type": "object"
+    },
+    "Pathogen": {
+      "enum": [
+        "H5N1",
+        "H1N1",
+        "SARS-CoV-2"
+      ],
+      "title": "Pathogen",
+      "type": "string"
+    },
+    "ScoreType": {
+      "enum": [
+        "spillover_irat",
+        "epidemic_spread",
+        "combined"
+      ],
+      "title": "ScoreType",
+      "type": "string"
+    }
+  },
+  "description": "[STABLE] Canonical WP6 model output record.\n\nMaps directly to a row in ``risk_scores`` plus the associated\n``ExplainabilitySnapshot`` stored in the ``explainability`` JSONB column.\n\nValidation invariants (enforced by ``model_validator``):\n- ``score_value`` ∈ [0, 1]\n- ``confidence_low`` ≤ ``score_value`` ≤ ``confidence_high``\n- ``confidence_low`` and ``confidence_high`` are both present or both absent\n- ``valid_until`` > ``computed_at`` when present\n- ``provenance.feature_hash`` is a 64-char hex string\n- ``score_type == ScoreType.SPILLOVER_IRAT`` for all WP6 primary outputs",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "lineage_id": {
+      "format": "uuid",
+      "title": "Lineage Id",
+      "type": "string"
+    },
+    "geo_unit_id": {
+      "format": "uuid",
+      "title": "Geo Unit Id",
+      "type": "string"
+    },
+    "pathogen": {
+      "$ref": "#/$defs/Pathogen"
+    },
+    "score_type": {
+      "$ref": "#/$defs/ScoreType",
+      "default": "spillover_irat"
+    },
+    "score_value": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Score Value",
+      "type": "number"
+    },
+    "confidence_low": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence Low"
+    },
+    "confidence_high": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence High"
+    },
+    "reference_week_start": {
+      "format": "date",
+      "title": "Reference Week Start",
+      "type": "string"
+    },
+    "computed_at": {
+      "format": "date-time",
+      "title": "Computed At",
+      "type": "string"
+    },
+    "valid_until": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid Until"
+    },
+    "nuts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nuts Code"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ModelProvenance"
+    },
+    "explainability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExplainabilitySnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tier_uncertain": {
+      "default": false,
+      "description": "True when the confidence interval spans more than one risk tier (e.g. CI [8, 62] crosses the low/medium boundary). Used by the WP8 RiskBadge to show a striped uncertainty indicator.",
+      "title": "Tier Uncertain",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "lineage_id",
+    "geo_unit_id",
+    "pathogen",
+    "score_value",
+    "reference_week_start",
+    "computed_at",
+    "provenance"
+  ],
+  "title": "SpilloverRiskScore",
+  "type": "object"
+}

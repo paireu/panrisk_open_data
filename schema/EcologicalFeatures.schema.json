@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "[STABLE] Wildlife surveillance features.  Nullable, GBIF data has variable\nlag (typically 2–4 weeks) and spotty coverage in Eastern Europe.",
+  "properties": {
+    "total_bird_observations_4w": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total Bird Observations 4W"
+    },
+    "migratory_waterfowl_count_4w": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Migratory Waterfowl Count 4W"
+    },
+    "risk_species_detected": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Species Detected"
+    },
+    "species_richness": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Species Richness"
+    },
+    "is_migration_season": {
+      "default": false,
+      "title": "Is Migration Season",
+      "type": "boolean"
+    }
+  },
+  "title": "EcologicalFeatures",
+  "type": "object"
+}

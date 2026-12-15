@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "[STABLE] Geographic context for the spatial unit of inference.",
+  "properties": {
+    "geo_unit_id": {
+      "format": "uuid",
+      "title": "Geo Unit Id",
+      "type": "string"
+    },
+    "nuts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nuts Code"
+    },
+    "iso_a2": {
+      "maxLength": 2,
+      "minLength": 2,
+      "title": "Iso A2",
+      "type": "string"
+    },
+    "admin_level": {
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Admin Level",
+      "type": "integer"
+    },
+    "population": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Population"
+    },
+    "land_area_km2": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Land Area Km2"
+    },
+    "n_co_circulating_lineages": {
+      "default": 0,
+      "minimum": 0,
+      "title": "N Co Circulating Lineages",
+      "type": "integer"
+    },
+    "distance_km_to_nearest_outbreak": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Distance Km To Nearest Outbreak"
+    },
+    "poultry_density_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poultry Density Index"
+    },
+    "swine_density_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Swine Density Index"
+    }
+  },
+  "required": [
+    "geo_unit_id",
+    "iso_a2",
+    "admin_level"
+  ],
+  "title": "SpatialFeatures",
+  "type": "object"
+}

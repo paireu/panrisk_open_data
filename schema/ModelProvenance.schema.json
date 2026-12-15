@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "[STABLE] Reproducibility fields, present on every model output record.\n\nThese four fields together uniquely identify the exact state of the model,\nthe input features, and the training data used to produce a score.\n\n``model_version``:            semantic version of the inference artefact,\n                              e.g. '1.2.0'.  Format: MAJOR.MINOR.PATCH.\n``pipeline_run_id``:          UUID of the Celery / Airflow task run.\n``feature_hash``:             SHA-256 hex of the serialised SpilloverFeatureVector\n                              (computed by SpilloverFeatureVector.compute_hash()).\n``training_data_cutoff_date``: last date of training data used to fit the\n                              model artefact.  Used to detect stale models.",
+  "properties": {
+    "model_version": {
+      "description": "Semantic version MAJOR.MINOR.PATCH",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "pipeline_run_id": {
+      "format": "uuid",
+      "title": "Pipeline Run Id",
+      "type": "string"
+    },
+    "feature_hash": {
+      "description": "SHA-256 hex of SpilloverFeatureVector.compute_hash()",
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Feature Hash",
+      "type": "string"
+    },
+    "training_data_cutoff_date": {
+      "format": "date",
+      "title": "Training Data Cutoff Date",
+      "type": "string"
+    },
+    "inference_duration_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Inference Duration Ms"
+    }
+  },
+  "required": [
+    "model_version",
+    "pipeline_run_id",
+    "feature_hash",
+    "training_data_cutoff_date"
+  ],
+  "title": "ModelProvenance",
+  "type": "object"
+}

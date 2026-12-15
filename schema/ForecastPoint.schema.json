@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One forecast week. Quantiles are the primary uncertainty carrier; the\nfixed 80 % and 95 % fields are conveniences derived from them.",
+  "properties": {
+    "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+    },
+    "horizon_week": {
+      "minimum": 1,
+      "title": "Horizon Week",
+      "type": "integer"
+    },
+    "cases_mean": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cases Mean"
+    },
+    "cases_median": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cases Median"
+    },
+    "quantiles": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quantiles"
+    }
+  },
+  "required": [
+    "week_start",
+    "horizon_week"
+  ],
+  "title": "ForecastPoint",
+  "type": "object"
+}

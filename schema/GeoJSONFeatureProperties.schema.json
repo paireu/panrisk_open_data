@@ -1,0 +1,658 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Properties attached to each GeoJSON Feature in /api/v1/cases/geojson.\n\nSlice 1 populates: geo_unit_id, name, nuts_code, iso_a2, admin_level,\nnew_cases_7d, risk_tier, risk_tier_source, death_count_7d.\nAll Slice 2+ fields are present as null for forward compatibility.\nPer-layer metadata fields follow the pattern {layer}_source,\n{layer}_last_updated, {layer}_coverage.",
+  "properties": {
+    "geo_unit_id": {
+      "format": "uuid",
+      "title": "Geo Unit Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "nuts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nuts Code"
+    },
+    "iso_a2": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Iso A2"
+    },
+    "admin_level": {
+      "title": "Admin Level",
+      "type": "integer"
+    },
+    "new_cases_7d": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Cases 7D"
+    },
+    "death_count_7d": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Death Count 7D"
+    },
+    "risk_tier": {
+      "default": "unknown",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical",
+        "unknown"
+      ],
+      "title": "Risk Tier",
+      "type": "string"
+    },
+    "risk_tier_source": {
+      "default": "proxy",
+      "enum": [
+        "proxy",
+        "model"
+      ],
+      "title": "Risk Tier Source",
+      "type": "string"
+    },
+    "spillover_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spillover Score"
+    },
+    "spillover_score_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spillover Score Source"
+    },
+    "spillover_score_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spillover Score Last Updated"
+    },
+    "spillover_score_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spillover Score Coverage"
+    },
+    "hospitalization_rate_7d": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hospitalization Rate 7D"
+    },
+    "hospitalization_rate_7d_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hospitalization Rate 7D Source"
+    },
+    "hospitalization_rate_7d_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hospitalization Rate 7D Last Updated"
+    },
+    "hospitalization_rate_7d_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hospitalization Rate 7D Coverage"
+    },
+    "cfr_7d": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cfr 7D"
+    },
+    "cfr_7d_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cfr 7D Source"
+    },
+    "cfr_7d_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cfr 7D Last Updated"
+    },
+    "cfr_7d_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cfr 7D Coverage"
+    },
+    "wastewater_viral_load": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wastewater Viral Load"
+    },
+    "wastewater_viral_load_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wastewater Viral Load Source"
+    },
+    "wastewater_viral_load_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wastewater Viral Load Last Updated"
+    },
+    "wastewater_viral_load_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wastewater Viral Load Coverage"
+    },
+    "vaccination_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vaccination Coverage"
+    },
+    "vaccination_coverage_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vaccination Coverage Source"
+    },
+    "vaccination_coverage_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vaccination Coverage Last Updated"
+    },
+    "vaccination_coverage_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vaccination Coverage Coverage"
+    },
+    "poultry_density": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poultry Density"
+    },
+    "poultry_density_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poultry Density Source"
+    },
+    "poultry_density_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poultry Density Last Updated"
+    },
+    "poultry_density_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poultry Density Coverage"
+    },
+    "hpai_poultry_outbreaks_30d": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Poultry Outbreaks 30D"
+    },
+    "hpai_poultry_outbreaks_30d_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Poultry Outbreaks 30D Source"
+    },
+    "hpai_poultry_outbreaks_30d_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Poultry Outbreaks 30D Last Updated"
+    },
+    "hpai_poultry_outbreaks_30d_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Poultry Outbreaks 30D Coverage"
+    },
+    "hpai_wild_bird_detections_30d": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Wild Bird Detections 30D"
+    },
+    "hpai_wild_bird_detections_30d_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Wild Bird Detections 30D Source"
+    },
+    "hpai_wild_bird_detections_30d_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Wild Bird Detections 30D Last Updated"
+    },
+    "hpai_wild_bird_detections_30d_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hpai Wild Bird Detections 30D Coverage"
+    },
+    "genomic_diversity_index": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Genomic Diversity Index"
+    },
+    "genomic_diversity_index_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Genomic Diversity Index Source"
+    },
+    "genomic_diversity_index_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Genomic Diversity Index Last Updated"
+    },
+    "genomic_diversity_index_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Genomic Diversity Index Coverage"
+    },
+    "rt_estimate": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Estimate"
+    },
+    "rt_lower": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Lower"
+    },
+    "rt_upper": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Upper"
+    },
+    "rt_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Source"
+    },
+    "rt_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Last Updated"
+    },
+    "rt_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Coverage"
+    },
+    "era5_temp_anomaly": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Era5 Temp Anomaly"
+    },
+    "era5_temp_anomaly_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Era5 Temp Anomaly Source"
+    },
+    "era5_temp_anomaly_last_updated": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Era5 Temp Anomaly Last Updated"
+    },
+    "era5_temp_anomaly_coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Era5 Temp Anomaly Coverage"
+    }
+  },
+  "required": [
+    "geo_unit_id",
+    "name",
+    "admin_level"
+  ],
+  "title": "GeoJSONFeatureProperties",
+  "type": "object"
+}

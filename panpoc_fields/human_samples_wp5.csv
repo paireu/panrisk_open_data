@@ -1,0 +1,27 @@
+data_group,field,expected_entry_or_allowed_values
+Sample identification,Sample ID,Free text; unique sample identifier
+Sample identification,Laboratory,"Code list: AAUH; HCL; UWK; ULFM; RH; IDIAP [""Partner"" in validation sheet]"
+Sample identification,Country,Code list: DK; FR; AT; LT; ES
+Sample identification,Sampling date,Date (dd/mm/yyyy)
+Sample identification,Sample type,Code list: Nasal swab; Oropharyngeal swab; Tracheal swab; Other
+Sample identification,No. swabs collected,"Integer, 1–10,000"
+Sample identification,Transport medium,Code list: Dry; PBS; PBSa; GT; UTM; UVT BD; Other
+Sample identification,Storage temp (sample),Code list: 2-8 oC; -20 oC; -80 oC; Other
+Patient metadata,Age,"Integer, 0–120; unit not specified in the source template"
+Patient metadata,Sex,Code list: Male; Female; Other; Not reported
+Patient metadata,Region,Free text
+Sample preparation,Date of RNA extraction,Date (dd/mm/yyyy)
+Sample preparation,Storage temp (RNA/preparation),Code list: 2-8 oC; -20 oC; -80 oC; Other
+PANPOC system testing,Test date (PANPOC),Date (dd/mm/yyyy)
+PANPOC system testing,Test configuration,Code list: Duplex; Triplex
+PANPOC system testing,Test result (PANPOC),Code list: Positive; Negative; Invalid (not conforming)
+PANPOC system testing,Detected target viruses (PANPOC),Code list: InfA; InfB; SARS-CoV-2; None
+PANPOC system testing,Internal control (PANPOC),Code list: Passed; Failed
+Reference test (rRT-PCR),Test date (reference test),Date (dd/mm/yyyy)
+Reference test (rRT-PCR),Test result (reference test),Code list: Positive; Negative; Invalid (not conforming)
+Reference test (rRT-PCR),Detected target viruses (reference test),Code list: InfA; InfB; SARS-CoV-2; None
+Reference test (rRT-PCR),Internal control (reference test),Code list: Positive; Negative; Invalid (not conforming)
+Reference test (rRT-PCR),Ct value(s),"Numeric value, 0–70"
+Sequencing and notes,Sample sequenced,Code list: Yes; No
+Sequencing and notes,Sequence accession no,Free text
+Sequencing and notes,Comments,Free text

@@ -1,0 +1,28 @@
+data_group,field,expected_entry_or_allowed_values
+Event and location,Reference,Unique sampling-event identifier (may link multiple samples)
+Event and location,Identifier,Unique sample identifier within a sampling event
+Event and location,Laboratory,Code list: ANSES; BIOR; EMU; IZSVe; NVRI; SSI
+Event and location,Sampling date,Date (dd/mm/yyyy)
+Event and location,Country,Code list: Denmark; France; Estonia; Italy; Latvia; Poland
+Event and location,Latitude,"WGS84 coordinate (exact, estimated or area centroid)"
+Event and location,Longitude,"WGS84 coordinate (exact, estimated or area centroid)"
+Event and location,Site description,Code list: Commercial; Non-commercial; Other; Wetland/hunting area; Wild area
+Event and location,Sampling programme,Code list: Active; Outbreak-related; Passive
+Event and location,Mass mortality event,Code list: NO; Unknown; YES; Not applicable
+Sample and animal context,Sample origin,Code list: Animal; Environmental
+Sample and animal context,Type of matrix,Code list: Air; Faeces; Other; Swab (cloacal); Swab (pharyngeal); Swab (nasal); Swab (rectal); Swab (surface); Swab (tracheal); Water (drinking); Water (pond)
+Sample and animal context,Sampling method,Code list: Single sample; Pooled sample
+Sample and animal context,Animal family/order,Code list: Anseriformes (order); Aves (class); Bovidae (family); Carnivora(order); Charadriiformes (order); Chiroptera (order); Galliformes (order); Suidae (family); Other
+Sample and animal context,Species,Latin species name (free entry)
+Sample and animal context,Production type,Code list: Breeding; Intensive; Not applicable; Organic
+Sample and animal context,Presence of clinical signs,Code list: NO; Unknown; YES
+Sample and animal context,% mortality,"Numeric percentage, 0–100"
+Sample and animal context,Immune status,Code list: Doubious; Naive; Seropositive; Unknown; Vaccinated
+Diagnostic results,PANPOC result,Code list: DOUBTFLU; NEG; NOT CONFORMING; POS
+Diagnostic results,Internal control result,Code list: NEG; POS
+Diagnostic results,Gold-standard result,Code list: DOUBTFLU; NEG; NOT CONFORMING; POS
+Diagnostic results,Gold-standard reference,"Reference to confirmation method, e.g. DOI"
+Sequencing and notes,Sample sequenced,Code list: NO; YES
+Sequencing and notes,Sequence accession number,Sequence repository accession identifier
+Sequencing and notes,Sample characterization,"Subtype, genotype and/or pathotype (free entry)"
+Sequencing and notes,Comments,Free entry

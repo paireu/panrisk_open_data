@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "IratBreakdown": {
+      "description": "[STABLE-KEYS] Per-element IRAT scores produced by the gLM inference step.\n\n``score`` [0,1]: normalised element score.\n``confidence``: optional [0,1] confidence for this element's score.\n``evidence_text``: plain-language sentence for the WP8 XAI accordion.\n``mutations_detected``: list of amino-acid mutation strings that drove the\n    score (e.g. ['226L', '228S']).  Null if the gLM did not flag specific sites.",
+      "properties": {
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "evidence_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Text"
+        },
+        "mutations_detected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutations Detected"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "title": "IratBreakdown",
+      "type": "object"
+    },
+    "IratElement": {
+      "description": "The 10 WHO IRAT risk elements, scored individually by the gLM pipeline.",
+      "enum": [
+        "receptor_binding",
+        "replication_human_cells",
+        "pb2_mammalian_adaptation",
+        "transmissibility_animal_model",
+        "antiviral_resistance",
+        "existing_population_immunity",
+        "infection_severity",
+        "antigenic_distance_vaccines",
+        "global_spread_potential",
+        "human_exposure_frequency"
+      ],
+      "title": "IratElement",
+      "type": "string"
+    }
+  },
+  "description": "[STABLE-KEYS] Feature-importance snapshot embedded in risk_scores.explainability.\n\nStored as JSONB in PostgreSQL.  Top-level keys are frozen; inner structures\nmay be extended in future model versions.\n\n``shap_values``:  dict of feature_name → SHAP value (float).  The feature\n    names must correspond to the flat leaf fields of SpilloverFeatureVector\n    (e.g. ``'genomic.receptor_binding_score'``).\n``irat_breakdown``:  per-element scores (IratElement.value → IratBreakdown).\n``dominant_features``:  top-N feature names ranked by |SHAP| descending.\n``model_explanation_text``:  one-paragraph plain-language summary for regulators.",
+  "properties": {
+    "shap_values": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Shap Values"
+    },
+    "irat_breakdown": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/IratBreakdown"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/IratElement"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Irat Breakdown"
+    },
+    "dominant_features": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dominant Features"
+    },
+    "model_explanation_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Explanation Text"
+    }
+  },
+  "title": "ExplainabilitySnapshot",
+  "type": "object"
+}

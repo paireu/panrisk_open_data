@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The 10 WHO IRAT risk elements, scored individually by the gLM pipeline.",
+  "enum": [
+    "receptor_binding",
+    "replication_human_cells",
+    "pb2_mammalian_adaptation",
+    "transmissibility_animal_model",
+    "antiviral_resistance",
+    "existing_population_immunity",
+    "infection_severity",
+    "antigenic_distance_vaccines",
+    "global_spread_potential",
+    "human_exposure_frequency"
+  ],
+  "title": "IratElement",
+  "type": "string"
+}

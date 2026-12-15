@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "HostType": {
+      "enum": [
+        "human",
+        "avian",
+        "swine",
+        "bat",
+        "environment",
+        "unknown"
+      ],
+      "title": "HostType",
+      "type": "string"
+    },
+    "Pathogen": {
+      "enum": [
+        "H5N1",
+        "H1N1",
+        "SARS-CoV-2"
+      ],
+      "title": "Pathogen",
+      "type": "string"
+    }
+  },
+  "description": "[STABLE] Sequence-derived features for the focal lineage.\n\n``irat_elements``: dict mapping each IratElement key to a float in [0,1].\nProduced by the genomic language-model embedding step.  If that step has not\nrun for this lineage yet, the entire dict is None.\n\nNote: raw FASTA sequences are NEVER stored here (GISAID licensing constraint).\nOnly derived / embedded representations are carried.",
+  "properties": {
+    "lineage_id": {
+      "format": "uuid",
+      "title": "Lineage Id",
+      "type": "string"
+    },
+    "pathogen": {
+      "$ref": "#/$defs/Pathogen"
+    },
+    "clade": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clade"
+    },
+    "host_origin": {
+      "$ref": "#/$defs/HostType"
+    },
+    "glm_model_used": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Glm Model Used"
+    },
+    "embedding_centroid": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Embedding Centroid"
+    },
+    "receptor_binding_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Receptor Binding Score"
+    },
+    "pb2_mammalian_markers_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pb2 Mammalian Markers Count"
+    },
+    "mutation_burden_vs_reference": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mutation Burden Vs Reference"
+    },
+    "effective_population_size": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Population Size"
+    },
+    "lineage_growth_rate": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lineage Growth Rate"
+    },
+    "phylo_clock_rate": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Phylo Clock Rate"
+    },
+    "sequence_count_this_week": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Sequence Count This Week",
+      "type": "integer"
+    },
+    "sequence_count_global_4w": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Sequence Count Global 4W",
+      "type": "integer"
+    },
+    "irat_elements": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Irat Elements"
+    }
+  },
+  "required": [
+    "lineage_id",
+    "pathogen",
+    "host_origin"
+  ],
+  "title": "GenomicFeatures",
+  "type": "object"
+}

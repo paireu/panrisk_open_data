@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "nuts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Nuts Code"
+    },
+    "new_cases": {
+      "title": "New Cases",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "nuts_code",
+    "new_cases"
+  ],
+  "title": "PeakRegion",
+  "type": "object"
+}

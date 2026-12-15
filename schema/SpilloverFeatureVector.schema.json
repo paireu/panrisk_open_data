@@ -1,0 +1,836 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ClimateFeatures": {
+      "description": "[INTERNAL] ERA5 climate variables for the reference week (NUTS unit centroid).\n\nAll Kelvin values are pre-converted to Celsius in the staging step.\nNull means the ERA5 batch extraction did not cover this unit / week yet.\nDownstream: impute with 5-year climatological weekly mean for the cell.",
+      "properties": {
+        "t2m_mean_celsius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "T2M Mean Celsius"
+        },
+        "t2m_min_celsius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "T2M Min Celsius"
+        },
+        "t2m_max_celsius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "T2M Max Celsius"
+        },
+        "tp_total_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tp Total Mm"
+        },
+        "rh_mean_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rh Mean Pct"
+        },
+        "ws10_mean_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ws10 Mean Ms"
+        },
+        "ssrd_mean_jm2": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ssrd Mean Jm2"
+        },
+        "temp_anomaly_vs_5y_mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temp Anomaly Vs 5Y Mean"
+        },
+        "precipitation_anomaly_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precipitation Anomaly Pct"
+        }
+      },
+      "title": "ClimateFeatures",
+      "type": "object"
+    },
+    "DataGapReason": {
+      "description": "Why a feature value could not be computed.  Written to staging gap_flags.",
+      "enum": [
+        "no_sequences",
+        "no_case_data",
+        "no_climate_data",
+        "no_bird_data",
+        "no_trade_data",
+        "panpoc_absent",
+        "nuts2_unavailable",
+        "imputed"
+      ],
+      "title": "DataGapReason",
+      "type": "string"
+    },
+    "DataSource": {
+      "enum": [
+        "ecdc",
+        "who_flunet",
+        "empres_i",
+        "gisaid",
+        "gbif",
+        "era5",
+        "corine",
+        "comtrade",
+        "eurostat",
+        "panpoc",
+        "synthetic"
+      ],
+      "title": "DataSource",
+      "type": "string"
+    },
+    "EcologicalFeatures": {
+      "description": "[STABLE] Wildlife surveillance features.  Nullable, GBIF data has variable\nlag (typically 2–4 weeks) and spotty coverage in Eastern Europe.",
+      "properties": {
+        "total_bird_observations_4w": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Bird Observations 4W"
+        },
+        "migratory_waterfowl_count_4w": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Migratory Waterfowl Count 4W"
+        },
+        "risk_species_detected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Species Detected"
+        },
+        "species_richness": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Species Richness"
+        },
+        "is_migration_season": {
+          "default": false,
+          "title": "Is Migration Season",
+          "type": "boolean"
+        }
+      },
+      "title": "EcologicalFeatures",
+      "type": "object"
+    },
+    "GenomicFeatures": {
+      "description": "[STABLE] Sequence-derived features for the focal lineage.\n\n``irat_elements``: dict mapping each IratElement key to a float in [0,1].\nProduced by the genomic language-model embedding step.  If that step has not\nrun for this lineage yet, the entire dict is None.\n\nNote: raw FASTA sequences are NEVER stored here (GISAID licensing constraint).\nOnly derived / embedded representations are carried.",
+      "properties": {
+        "lineage_id": {
+          "format": "uuid",
+          "title": "Lineage Id",
+          "type": "string"
+        },
+        "pathogen": {
+          "$ref": "#/$defs/Pathogen"
+        },
+        "clade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clade"
+        },
+        "host_origin": {
+          "$ref": "#/$defs/HostType"
+        },
+        "glm_model_used": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Glm Model Used"
+        },
+        "embedding_centroid": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Embedding Centroid"
+        },
+        "receptor_binding_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Receptor Binding Score"
+        },
+        "pb2_mammalian_markers_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pb2 Mammalian Markers Count"
+        },
+        "mutation_burden_vs_reference": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mutation Burden Vs Reference"
+        },
+        "effective_population_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Population Size"
+        },
+        "lineage_growth_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lineage Growth Rate"
+        },
+        "phylo_clock_rate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phylo Clock Rate"
+        },
+        "sequence_count_this_week": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Sequence Count This Week",
+          "type": "integer"
+        },
+        "sequence_count_global_4w": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Sequence Count Global 4W",
+          "type": "integer"
+        },
+        "irat_elements": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Irat Elements"
+        }
+      },
+      "required": [
+        "lineage_id",
+        "pathogen",
+        "host_origin"
+      ],
+      "title": "GenomicFeatures",
+      "type": "object"
+    },
+    "HostType": {
+      "enum": [
+        "human",
+        "avian",
+        "swine",
+        "bat",
+        "environment",
+        "unknown"
+      ],
+      "title": "HostType",
+      "type": "string"
+    },
+    "ImmunityFeatures": {
+      "description": "[STABLE] Population immunity indicators.\n\nRepresents IRAT element 5: *Population immunity*: the degree of pre-existing\nimmunity in the human population against the focal pathogen or antigenically\nrelated viruses.\n\nFor H5N1, near-universal human susceptibility (no prior population immunity)\nis a primary determinant of pandemic potential and is represented here as a\nfractional coverage value of 0.0 (fully susceptible).\n\nSource: WHO/ECDC seasonal flu vaccination coverage reports; ECDC TESSY\nseroprevalence surveys; national immunisation registries where available.\nCoverage is expressed as a fraction of the geo-unit population.",
+      "properties": {
+        "human_immunity_coverage": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "[STABLE] IRAT element 5: estimated fraction of geo-unit population with relevant immunity (vaccination or seroprevalence-confirmed). 0.0 = fully susceptible (expected value for H5N1 in human populations).",
+          "title": "Human Immunity Coverage"
+        },
+        "seroprevalence_proxy": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "[INTERNAL] Seroprevalence estimate from national or regional surveys, if available. Supersedes human_immunity_coverage when present.",
+          "title": "Seroprevalence Proxy"
+        }
+      },
+      "title": "ImmunityFeatures",
+      "type": "object"
+    },
+    "Pathogen": {
+      "enum": [
+        "H5N1",
+        "H1N1",
+        "SARS-CoV-2"
+      ],
+      "title": "Pathogen",
+      "type": "string"
+    },
+    "SpatialFeatures": {
+      "description": "[STABLE] Geographic context for the spatial unit of inference.",
+      "properties": {
+        "geo_unit_id": {
+          "format": "uuid",
+          "title": "Geo Unit Id",
+          "type": "string"
+        },
+        "nuts_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nuts Code"
+        },
+        "iso_a2": {
+          "maxLength": 2,
+          "minLength": 2,
+          "title": "Iso A2",
+          "type": "string"
+        },
+        "admin_level": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Admin Level",
+          "type": "integer"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Population"
+        },
+        "land_area_km2": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Land Area Km2"
+        },
+        "n_co_circulating_lineages": {
+          "default": 0,
+          "minimum": 0,
+          "title": "N Co Circulating Lineages",
+          "type": "integer"
+        },
+        "distance_km_to_nearest_outbreak": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance Km To Nearest Outbreak"
+        },
+        "poultry_density_index": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Poultry Density Index"
+        },
+        "swine_density_index": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Swine Density Index"
+        }
+      },
+      "required": [
+        "geo_unit_id",
+        "iso_a2",
+        "admin_level"
+      ],
+      "title": "SpatialFeatures",
+      "type": "object"
+    },
+    "TemporalFeatures": {
+      "description": "[STABLE] Epidemiological time-series features for the reference week and\nrecent look-back windows.\n\nAll counts are for the geo_unit specified in the parent SpilloverFeatureVector.\n``None`` values indicate that source data was unavailable for that period;\nmodels must impute or mask rather than fail.",
+      "properties": {
+        "week_start": {
+          "format": "date",
+          "title": "Week Start",
+          "type": "string"
+        },
+        "week_of_year": {
+          "maximum": 53,
+          "minimum": 1,
+          "title": "Week Of Year",
+          "type": "integer"
+        },
+        "new_cases_this_week": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Cases This Week"
+        },
+        "new_cases_4w_mean": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Cases 4W Mean"
+        },
+        "new_cases_8w_mean": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Cases 8W Mean"
+        },
+        "case_growth_rate_4w": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Growth Rate 4W"
+        },
+        "log_incidence_per_100k": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Log Incidence Per 100K"
+        },
+        "days_since_lineage_first_detected": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Days Since Lineage First Detected"
+        },
+        "cumulative_cases_to_date": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cumulative Cases To Date"
+        },
+        "wastewater_viral_load_gc_per_l": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wastewater Viral Load Gc Per L"
+        },
+        "wastewater_trend_4w": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wastewater Trend 4W"
+        }
+      },
+      "required": [
+        "week_start",
+        "week_of_year"
+      ],
+      "title": "TemporalFeatures",
+      "type": "object"
+    },
+    "TradeFeatures": {
+      "description": "[STABLE] Livestock trade proxy for the reference month (country-level only;\nNUTS-2 downscaling is not supported, flag nuts2_unavailable if required).",
+      "properties": {
+        "import_live_poultry_head": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Import Live Poultry Head"
+        },
+        "export_live_poultry_head": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Export Live Poultry Head"
+        },
+        "import_swine_head": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Import Swine Head"
+        },
+        "trade_index": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trade Index"
+        }
+      },
+      "title": "TradeFeatures",
+      "type": "object"
+    }
+  },
+  "description": "[STABLE (top-level keys)] Canonical input record for WP6 spillover models.\n\nOne record per (lineage_id, geo_unit_id, week_start) inference tuple.\nAssembled by the feature-engineering pipeline and passed directly to\nmodel inference workers.\n\nImmutability: once assembled and hashed, do NOT mutate fields.  Create a\nnew record for re-inference with different inputs.",
+  "properties": {
+    "feature_record_id": {
+      "format": "uuid",
+      "title": "Feature Record Id",
+      "type": "string"
+    },
+    "lineage_id": {
+      "format": "uuid",
+      "title": "Lineage Id",
+      "type": "string"
+    },
+    "geo_unit_id": {
+      "format": "uuid",
+      "title": "Geo Unit Id",
+      "type": "string"
+    },
+    "pathogen": {
+      "$ref": "#/$defs/Pathogen"
+    },
+    "reference_week_start": {
+      "format": "date",
+      "title": "Reference Week Start",
+      "type": "string"
+    },
+    "temporal": {
+      "$ref": "#/$defs/TemporalFeatures"
+    },
+    "spatial": {
+      "$ref": "#/$defs/SpatialFeatures"
+    },
+    "genomic": {
+      "$ref": "#/$defs/GenomicFeatures"
+    },
+    "ecological": {
+      "$ref": "#/$defs/EcologicalFeatures"
+    },
+    "climate": {
+      "$ref": "#/$defs/ClimateFeatures"
+    },
+    "trade": {
+      "$ref": "#/$defs/TradeFeatures"
+    },
+    "immunity": {
+      "$ref": "#/$defs/ImmunityFeatures"
+    },
+    "gap_flags": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DataGapReason"
+      },
+      "title": "Gap Flags",
+      "type": "object"
+    },
+    "data_sources": {
+      "items": {
+        "$ref": "#/$defs/DataSource"
+      },
+      "title": "Data Sources",
+      "type": "array"
+    },
+    "assembled_at": {
+      "title": "Assembled At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "feature_record_id",
+    "lineage_id",
+    "geo_unit_id",
+    "pathogen",
+    "reference_week_start",
+    "temporal",
+    "spatial",
+    "genomic",
+    "ecological",
+    "climate",
+    "trade",
+    "assembled_at"
+  ],
+  "title": "SpilloverFeatureVector",
+  "type": "object"
+}

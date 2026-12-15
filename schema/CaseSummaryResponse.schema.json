@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "PeakRegion": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "nuts_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nuts Code"
+        },
+        "new_cases": {
+          "title": "New Cases",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "nuts_code",
+        "new_cases"
+      ],
+      "title": "PeakRegion",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "active_regions": {
+      "title": "Active Regions",
+      "type": "integer"
+    },
+    "peak_region": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PeakRegion"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "peak_count": {
+      "title": "Peak Count",
+      "type": "integer"
+    },
+    "trend_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Trend Pct"
+    },
+    "as_of_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "As Of Date"
+    }
+  },
+  "required": [
+    "active_regions",
+    "peak_region",
+    "peak_count",
+    "trend_pct",
+    "as_of_date"
+  ],
+  "title": "CaseSummaryResponse",
+  "type": "object"
+}

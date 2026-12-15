@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "PANRISK open data"
+message: "If you use this data package, cite the release you used by its DOI."
+type: dataset
+authors:
+  - name: "PAIR consortium"
+  - name: "NOVODAN ApS"
+    city: "Aalborg"
+    country: "DK"
+  - name: "University of Copenhagen"
+    country: "DK"
+repository-code: "https://github.com/paireu/panrisk_open_data"
+license: CC-BY-4.0
+keywords:
+  - pandemic preparedness
+  - zoonotic influenza
+  - surveillance data
+  - data schema
+  - Horizon Europe
+identifiers: []

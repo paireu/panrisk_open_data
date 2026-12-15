@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "[STABLE] Epidemiological time-series features for the reference week and\nrecent look-back windows.\n\nAll counts are for the geo_unit specified in the parent SpilloverFeatureVector.\n``None`` values indicate that source data was unavailable for that period;\nmodels must impute or mask rather than fail.",
+  "properties": {
+    "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+    },
+    "week_of_year": {
+      "maximum": 53,
+      "minimum": 1,
+      "title": "Week Of Year",
+      "type": "integer"
+    },
+    "new_cases_this_week": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Cases This Week"
+    },
+    "new_cases_4w_mean": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Cases 4W Mean"
+    },
+    "new_cases_8w_mean": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Cases 8W Mean"
+    },
+    "case_growth_rate_4w": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Growth Rate 4W"
+    },
+    "log_incidence_per_100k": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Log Incidence Per 100K"
+    },
+    "days_since_lineage_first_detected": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Days Since Lineage First Detected"
+    },
+    "cumulative_cases_to_date": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cumulative Cases To Date"
+    },
+    "wastewater_viral_load_gc_per_l": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wastewater Viral Load Gc Per L"
+    },
+    "wastewater_trend_4w": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wastewater Trend 4W"
+    }
+  },
+  "required": [
+    "week_start",
+    "week_of_year"
+  ],
+  "title": "TemporalFeatures",
+  "type": "object"
+}

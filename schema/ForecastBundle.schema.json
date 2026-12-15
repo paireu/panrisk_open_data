@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AdminLevel": {
+      "description": "NUTS administrative levels used in geographic_units.",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "AdminLevel",
+      "type": "integer"
+    },
+    "ForecastPoint": {
+      "description": "One forecast week. Quantiles are the primary uncertainty carrier; the\nfixed 80 % and 95 % fields are conveniences derived from them.",
+      "properties": {
+        "week_start": {
+          "format": "date",
+          "title": "Week Start",
+          "type": "string"
+        },
+        "horizon_week": {
+          "minimum": 1,
+          "title": "Horizon Week",
+          "type": "integer"
+        },
+        "cases_mean": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cases Mean"
+        },
+        "cases_median": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cases Median"
+        },
+        "quantiles": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantiles"
+        }
+      },
+      "required": [
+        "week_start",
+        "horizon_week"
+      ],
+      "title": "ForecastPoint",
+      "type": "object"
+    },
+    "Pathogen": {
+      "enum": [
+        "H5N1",
+        "H1N1",
+        "SARS-CoV-2"
+      ],
+      "title": "Pathogen",
+      "type": "string"
+    }
+  },
+  "description": "Case and Rt projections for one geographic unit and pathogen. Country\nlevel is the floor; sub-national records say what they cover.",
+  "properties": {
+    "pathogen": {
+      "$ref": "#/$defs/Pathogen"
+    },
+    "lineage_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lineage Id"
+    },
+    "geo_unit_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Geo Unit Id"
+    },
+    "iso_a2": {
+      "anyOf": [
+        {
+          "maxLength": 2,
+          "minLength": 2,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Iso A2"
+    },
+    "nuts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nuts Code"
+    },
+    "admin_level": {
+      "$ref": "#/$defs/AdminLevel",
+      "default": 0
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Coverage"
+    },
+    "reference_week_start": {
+      "format": "date",
+      "title": "Reference Week Start",
+      "type": "string"
+    },
+    "horizon_weeks": {
+      "default": 4,
+      "maximum": 26,
+      "minimum": 1,
+      "title": "Horizon Weeks",
+      "type": "integer"
+    },
+    "weekly_cases": {
+      "items": {
+        "$ref": "#/$defs/ForecastPoint"
+      },
+      "title": "Weekly Cases",
+      "type": "array"
+    },
+    "rt_mean": {
+      "anyOf": [
+        {
+          "maximum": 20.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Mean"
+    },
+    "rt_quantiles": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rt Quantiles"
+    },
+    "peak_week": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Peak Week"
+    },
+    "peak_cases_estimate": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Peak Cases Estimate"
+    },
+    "icu_surge_flag": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Icu Surge Flag"
+    },
+    "model_name": {
+      "default": "unspecified",
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version"
+    },
+    "computed_at": {
+      "format": "date-time",
+      "title": "Computed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pathogen",
+    "reference_week_start"
+  ],
+  "title": "ForecastBundle",
+  "type": "object"
+}

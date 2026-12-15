@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "human",
+    "avian",
+    "swine",
+    "bat",
+    "environment",
+    "unknown"
+  ],
+  "title": "HostType",
+  "type": "string"
+}

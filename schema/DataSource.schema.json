@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "ecdc",
+    "who_flunet",
+    "empres_i",
+    "gisaid",
+    "gbif",
+    "era5",
+    "corine",
+    "comtrade",
+    "eurostat",
+    "panpoc",
+    "synthetic"
+  ],
+  "title": "DataSource",
+  "type": "string"
+}
